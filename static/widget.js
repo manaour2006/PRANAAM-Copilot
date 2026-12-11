@@ -41,6 +41,7 @@ export function mountCopilot(root, {
   let inputChannel = "text";
   input.addEventListener("input", () => {inputChannel = "text";});
   let readAloud = false;
+  let latestReply = "";
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -61,14 +62,15 @@ export function mountCopilot(root, {
     if (event.key === "Escape" && !panel.hidden) setOpen(false);
   });
   speaker.onclick = () => {
-    if (!window.speechSynthesis?.getVoices().some(voice => voice.localService && voice.lang.toLowerCase().startsWith(speechLanguage.split("-")[0].toLowerCase()))) {
-      voiceStatus.textContent = "No matching local speech voice is installed.";
+    if (!window.speechSynthesis) {
+      voiceStatus.textContent = "Speech playback is unavailable in this browser.";
       return;
     }
     readAloud = !readAloud;
     speaker.setAttribute("aria-pressed", String(readAloud));
     speaker.textContent = readAloud ? "Mute" : "Read aloud";
-    if (!readAloud) window.speechSynthesis.cancel();
+    if (readAloud) speak(latestReply);
+    else window.speechSynthesis.cancel();
   };
 
   const request = transport;
@@ -95,14 +97,28 @@ export function mountCopilot(root, {
     if (!readAloud || panel.hidden) return;
     const voice = window.speechSynthesis.getVoices().find(item =>
       item.localService && item.lang.toLowerCase().startsWith(speechLanguage.split("-")[0].toLowerCase()));
-    if (!voice) return;
+    if (!voice) {
+      voiceStatus.textContent = "Waiting for a local "+speechLanguage+" voice. The reply is available in chat.";
+      return;
+    }
+    voiceStatus.textContent = "";
     const utterance = new SpeechSynthesisUtterance(text);
     utterance.voice = voice;
+    utterance.onerror = event => {
+      if (readAloud && !["interrupted","canceled"].includes(event.error)) {
+        voiceStatus.textContent = "Speech playback failed. The reply is available in chat.";
+      }
+    };
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(utterance);
   }
 
+  window.speechSynthesis?.addEventListener("voiceschanged", () => {
+    if (voiceStatus.textContent?.startsWith("Waiting for a local")) speak(latestReply);
+  });
+
   function render(reply) {
+    latestReply = [reply.text, ...(reply.rows || []).map(([label,value]) => label + ": " + value + ".")].join(" ");
     if (reply.action || reply.state) log.querySelectorAll("form.cb-actions").forEach(form => form.remove());
     const card = addMessage(reply.text);
     if (reply.rows?.length) {
@@ -161,7 +177,7 @@ export function mountCopilot(root, {
     if (actions.childElementCount) card.append(actions);
     log.scrollTop = log.scrollHeight;
     if (reply.state) onState(reply.state);
-    speak(reply.text);
+    speak(latestReply);
   }
 
   async function exchange(path, payload, ownerMessage) {
@@ -217,7 +233,8 @@ export function mountCopilot(root, {
     instance.onresult = event => {
       inputChannel = "voice";
       input.value = event.results[0][0].transcript;
-      voiceStatus.textContent = "Review your transcript, then send it.";
+      voiceStatus.textContent = busy ? "Copilot is busy. Press Send to retry your command." : "";
+      if (!busy) void submit(input.value.trim());
       input.focus();
     };
     instance.onprocessing = () => { voiceStatus.textContent="Transcribing locally…"; };

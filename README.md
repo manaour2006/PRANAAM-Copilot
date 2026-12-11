@@ -58,3 +58,9 @@ A proposal belongs to one scoped record, expires after three minutes and is cons
 
 To connect a real backend, replace the demo session identity with authenticated context and adapt the repository/transaction boundary to its data source. Tools call the repository's load(context, write) interface, and the host commits the resulting record and audit events together. The standalone edition is a user-editable local simulation. Its browser storage cannot provide production access control or tamper-resistant audit records.
 
+
+## Verified local dictation
+
+From this checkout on Windows, run **Start Whisper Copilot.cmd**, open the loopback URL, select **Copilot**, then **Mic**. Stop recording. Copilot submits the spoken command and previews profile edits for confirmation. Dictation processes audio in memory. Select **Save change** to apply a proposed edit. For a fresh installation, follow the PowerShell environment and checkpoint commands in [WHISPER.md](WHISPER.md).
+
+On the RTX 3050 Laptop GPU, the Edge virtual microphone check took 2.531 seconds to load multilingual small and 1.328 seconds to transcribe the English sentence. The supplied Hindi and Hinglish fixtures had high error rates. Human speech accuracy and physical microphone reliability remain unmeasured. The standalone HTML supports typed chat and directs microphone dictation to the hosted edition.

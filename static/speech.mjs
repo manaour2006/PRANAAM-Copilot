@@ -63,8 +63,8 @@ export function createOfflineRecognizer(enrollCommand="", transcribe=null, optio
   let chunks=[],size=0,rate=0,peak=0,voicedSeconds=0,lastVoice=0;
   const release=()=>{
     clearTimeout(timeout);
-    processor?.disconnect();
-    stream?.getTracks().forEach(track=>track.stop());
+    if (processor) { processor.onaudioprocess=null; processor.disconnect(); }
+    stream?.getTracks().forEach(track=>{ track.onended=null; track.onmute=null; track.stop(); });
     context?.close().catch(()=>{});context=null;stream=null;processor=null;
   };
   const finish=()=>{
@@ -82,6 +82,7 @@ export function createOfflineRecognizer(enrollCommand="", transcribe=null, optio
         if(!active){stream.getTracks().forEach(track=>track.stop());return;}
         const track=stream.getAudioTracks?.()[0];
         const interrupted=()=>{if(active){api.onerror?.({error:"Microphone muted or disconnected."});api.abort();}};
+        if(track?.muted || track?.readyState==="ended"){ interrupted(); return; }
         if(track){track.onended=interrupted;track.onmute=interrupted;}
         context=new AudioContext();
         rate=context.sampleRate;

@@ -13,30 +13,34 @@ MAX_SECONDS = 90
 MODELS = {"tiny", "base", "small", "medium", "large", "large-v3"}
 
 
+class RecordingError(ValueError):
+    """A recording error safe to display in the composer."""
+
+
 def prepare(data):
     import io
     import wave
     if len(data)<44 or data[:4]!=b"RIFF" or int.from_bytes(data[4:8],"little")+8!=len(data):
-        raise ValueError("Invalid WAV length.")
+        raise RecordingError("Invalid WAV length.")
     try:
         with wave.open(io.BytesIO(data)) as wav:
             rate = wav.getframerate()
             frames = wav.getnframes()
             if wav.getnchannels() != 1 or wav.getsampwidth() != 2 or not 8000 <= rate <= 96000:
-                raise ValueError("Expected mono PCM16 WAV.")
+                raise RecordingError("Expected mono PCM16 WAV.")
             if not rate // 5 <= frames <= rate * MAX_SECONDS:
-                raise ValueError("Recording duration outside supported range.")
+                raise RecordingError("Recording duration outside supported range.")
             raw = wav.readframes(frames)
             if len(raw) != frames * 2:
-                raise ValueError("Incomplete recording.")
+                raise RecordingError("Incomplete recording.")
     except (EOFError, wave.Error):
-        raise ValueError("Invalid WAV recording.") from None
+        raise RecordingError("Invalid WAV recording.") from None
     audio = np.frombuffer(raw, dtype="<i2").astype(np.float32) / 32768
     window = rate // 50
     rms = np.sqrt(np.mean(audio[:len(audio)//window*window].reshape(-1,window)**2,axis=1))
     active = np.flatnonzero(rms > max(.001, float(rms.max())*.015))
     if len(active)<5:
-        raise ValueError("No usable speech signal.")
+        raise RecordingError("No usable speech signal.")
     audio = audio[max(0,active[0]*window-rate//4):min(len(audio),(active[-1]+1)*window+rate//4)]
     divisor=math.gcd(rate,16000)
     audio=resample_poly(audio,16000//divisor,rate//divisor)
@@ -67,13 +71,13 @@ class Transcriber:
             self.load()
         lang=language or os.environ.get("WHISPER_LANGUAGE","auto")
         if lang not in {"auto","hi","en"}:
-            raise ValueError("Unsupported language setting.")
+            raise RecordingError("Unsupported language setting.")
         start=time.monotonic()
         result=self.model.transcribe(audio,task="transcribe",language=None if lang=="auto" else lang,
                 fp16=self.model.device.type=="cuda",condition_on_previous_text=False,verbose=None)
         text=result.get("text","").strip()
         if not text:
-            raise ValueError("No speech transcribed.")
+            raise RecordingError("No speech transcribed.")
         duration=round((time.monotonic()-start)*1000)
         print(json.dumps({"event":"inference","processingTimeMs":duration}),file=sys.stderr,flush=True)
         return dict(success=True,text=text,language=result.get("language"),processingTimeMs=duration)
@@ -85,7 +89,7 @@ if __name__=="__main__":
         try:
             payload=json.loads(line)
             response=engine.run(base64.b64decode(payload["audio"],validate=True),payload.get("language"))
-        except ValueError as error:
+        except RecordingError as error:
             response=dict(success=False,error=str(error),status=422)
         except Exception:
             response=dict(success=False,error="Local speech service unavailable. Check runtime and model installation.",status=503)

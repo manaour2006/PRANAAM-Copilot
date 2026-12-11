@@ -3,3 +3,5 @@ demo.sqlite-shm
 demo.sqlite-wal
 __pycache__/
 *.py[cod]
+.voice-env/
+models/
