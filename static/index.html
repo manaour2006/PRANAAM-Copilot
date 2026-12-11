@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CredBridge Copilot Demo</title>
+  <link rel="stylesheet" href="/widget.css">
+  <script type="module" src="/widget.js"></script>
+</head>
+<body class="cb-demo">
+  <main class="cb-dashboard">
+    <header class="cb-brand"><strong>CredBridge</strong><span>Sample passport</span></header>
+    <h1 id="cb-business">Sunrise Textiles</h1><section class="cb-card"><h2>Business details</h2><dl id="cb-profile"></dl></section>
+    <div class="cb-grid">
+      <section class="cb-card">
+        <h2>Invoice #104</h2><p class="cb-amount">₹2,00,000</p>
+        <p>Shipment and tax records confirmed.</p>
+        <p id="cb-invoice-status">Needs evidence</p>
+      </section>
+      <section class="cb-card cb-lavender">
+        <h2>Passport score</h2><p class="cb-amount">78</p><p>Sample score snapshot</p>
+        <p id="cb-share-status">Lender access · Private</p>
+      </section>
+    </div>
+    <section class="cb-card cb-activity"><h2>Passport activity</h2><ul id="cb-events"><li>No changes yet.</li></ul></section>
+  </main>
+  <div id="copilot-root"></div>
+</body>
+</html>

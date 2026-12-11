@@ -1,0 +1,7 @@
+{"source": "synthetic", "language": "English", "wav": "fixture-0.wav", "reference": "Change my business name to Sunrise Fabrics.", "identifiers": []}
+{"source": "synthetic", "language": "Hindi", "wav": "fixture-1.wav", "reference": "\u092e\u0947\u0930\u093e \u092c\u093f\u091c\u0928\u0947\u0938 \u0938\u094d\u0915\u094b\u0930 \u0926\u093f\u0916\u093e\u0913\u0964", "identifiers": []}
+{"source": "synthetic", "language": "Hinglish", "wav": "fixture-2.wav", "reference": "\u092e\u0947\u0930\u093e \u092c\u093f\u091c\u0928\u0947\u0938 \u092a\u093e\u0938\u092a\u094b\u0930\u094d\u091f \u0926\u093f\u0916\u093e\u0913 \u0914\u0930 invoice number 104 \u092c\u0924\u093e\u0913\u0964", "identifiers": ["104"]}
+{"source": "synthetic", "language": "English", "wav": "fixture-3.wav", "reference": "Investigate invoice INV20261205 and transaction UPI104.", "identifiers": ["INV20261205", "UPI104"]}
+{"source": "synthetic", "language": "English", "wav": "fixture-4.wav", "reference": "Explain cash flow, outstanding balance, accounts payable and accounts receivable.", "identifiers": []}
+{"source": "synthetic", "language": "English", "wav": "fixture-5.wav", "reference": "Show financial statements, creditworthiness, revenue, GST, UPI, MSME and business registration.", "identifiers": []}
+{"source": "synthetic", "language": "English", "wav": "fixture-6.wav", "reference": "Compare my financial performance over the last three months and explain my credibility score.", "identifiers": []}

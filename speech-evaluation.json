@@ -1,0 +1,15 @@
+{
+  "training": 350,
+  "evaluation": 140,
+  "correct": 139,
+  "rejected": 1,
+  "per_command": {
+    "Show my passport": 20,
+    "Find matching payments": 20,
+    "Explain my score": 20,
+    "Show my activity": 20,
+    "Cancel the change": 20,
+    "Why is this invoice pending?": 19,
+    "Edit my details": 20
+  }
+}

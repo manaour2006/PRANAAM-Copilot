@@ -1,0 +1,241 @@
+{
+  "expectedValues": 45,
+  "predictedValues": 43,
+  "correctValues": 42,
+  "total": 60,
+  "correct": 59,
+  "perGroup": {
+    "intent/edit_field": [
+      59,
+      60
+    ],
+    "language/en": [
+      19,
+      20
+    ],
+    "language/hi": [
+      20,
+      20
+    ],
+    "language/mix": [
+      20,
+      20
+    ]
+  },
+  "confusionMatrix": {
+    "read_passport": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "edit_field": {
+      "read_passport": 1,
+      "edit_field": 59,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "explain_invoice": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "find_payments": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "link_payment": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "explain_score": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "preview_lender_share": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "activity_history": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "confirm": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "cancel": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "out_of_scope": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    }
+  },
+  "exactSlots": 57,
+  "annotated": 60,
+  "annotatedExact": 57,
+  "slotValueMatches": {
+    "field": {
+      "correct": 60,
+      "union": 60
+    },
+    "value": {
+      "correct": 42,
+      "union": 45
+    }
+  },
+  "rejected": 0,
+  "outOfScope": 0,
+  "failures": [
+    {
+      "text": "Change our business name to Cobalt Ferry Studio.",
+      "language": "en",
+      "expectedIntent": "edit_field",
+      "predicted": "edit_field",
+      "confidence": 0.9999941424002081,
+      "expectedSlots": {
+        "field": "business name",
+        "value": "Cobalt Ferry Studio"
+      },
+      "predictedSlots": {
+        "field": "business name"
+      }
+    },
+    {
+      "text": "Our new postal address is Synthetic Plaza Block C",
+      "language": "en",
+      "expectedIntent": "edit_field",
+      "predicted": "read_passport",
+      "confidence": 0.9926725278516819,
+      "expectedSlots": {
+        "field": "address",
+        "value": "Synthetic Plaza Block C"
+      },
+      "predictedSlots": {
+        "field": "address"
+      }
+    },
+    {
+      "text": "नया पता कल्पित चौक दो कर दें",
+      "language": "hi",
+      "expectedIntent": "edit_field",
+      "predicted": "edit_field",
+      "confidence": 0.9998740360839562,
+      "expectedSlots": {
+        "field": "address",
+        "value": "कल्पित चौक दो"
+      },
+      "predictedSlots": {
+        "field": "address",
+        "value": "कल्पित चौक"
+      }
+    }
+  ]
+}

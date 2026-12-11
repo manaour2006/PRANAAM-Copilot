@@ -1,0 +1,176 @@
+﻿# read_passport
+en|Open my business passport for me.
+en|Can I see the registered [field=address|address]?
+en|Pull up the profile overview.
+en|What's the [field=owner name|owner name] on file?
+en|Read back my [field=email|mail ID].
+hi|मुझे पासपोर्ट का विवरण पढ़कर बताओ
+hi|हमारा दर्ज [field=phone|मोबाइल नंबर] क्या है
+hi|प्रोफाइल में कौन सी जानकारी है
+hi|मेरा [field=address|पता] दिखाइए
+hi|व्यवसाय की प्रोफ़ाइल खोलिए
+mix|Mera passport kholna zara
+mix|Profile mein [field=email|email] kya hai?
+mix|Business ki details dekhni hain
+mix|Saved [field=business name|company name] bata dena
+mix|Mujhe passport ka overview chahiye
+# edit_field
+en|Switch my [field=email|mail] to [value=ops@example.test|ops@example.test]
+en|Correct the [field=address|address] to [value=Mock Lane|Mock Lane]
+en|Please overwrite [field=business name|shop name] with [value=Example Mills|Example Mills]
+en|I need to update the [field=phone|mobile number].
+en|Use [value=Demo North|Demo North] as the [field=owner name|owner name]
+hi|मेरा [field=email|ईमेल] [value=demo@example.test|demo@example.test] कर दीजिए
+hi|[field=address|पता] बदलकर [value=नमूना मार्ग|नमूना मार्ग] लिखें
+hi|नया [field=business name|कंपनी का नाम] [value=नमूना मिल|नमूना मिल] रखिए
+hi|[field=phone|मोबाइल] सुधारना है
+hi|[field=owner name|मालिक का नाम] बदलना चाहता हूँ
+mix|Meri [field=email|mail id] ab [value=team@example.test|team@example.test] kar do
+mix|[field=phone|Phone] change karna hai yaar
+mix|[field=business name|Business name] [value=Test Cotton|Test Cotton] rakh do
+mix|[field=address|Adress] ko [value=Demo Park|Demo Park] bana do
+mix|Mera [field=owner name|owner name] update karoge?
+# explain_invoice
+en|What is holding up invoice [invoice=104|104]?
+en|Explain the verification gap on bill [invoice=205|205].
+en|Which evidence is still missing for this invoice?
+en|Is invoice [invoice=306|306] fully reconciled?
+en|Tell me why this bill remains outstanding
+hi|बिल [invoice=104|104] की जाँच अधूरी क्यों है
+hi|चालान [invoice=205|205] का प्रमाण कहाँ अटका है
+hi|इस बिल की स्थिति समझाइए
+hi|चालान सत्यापित हुआ या नहीं
+hi|बिल [invoice=306|306] पर क्या बाकी है
+mix|Invoice [invoice=104|104] abhi bhi pending kyun?
+mix|Is bill ka verification bata dena
+mix|Invoice [invoice=205|205] mein kya missing hai?
+mix|Mera bill clear kyun nahi hua?
+mix|Invoice ka current haal kya hai?
+# find_payments
+en|Look for deposits that could settle invoice [invoice=104|104]
+en|Bring up possible bank matches
+en|Which incoming transfers have the right amount?
+en|Search payments against bill [invoice=205|205]
+en|List the receipts I can choose from
+hi|बिल [invoice=104|104] से मिलने वाले भुगतान बताओ
+hi|बैंक में आई जमा रकम ढूँढिए
+hi|कौन से भुगतान इस चालान से मेल खाते हैं
+hi|मिलती रकम की सूची चाहिए
+hi|संभावित बैंक प्रविष्टियाँ दिखाइए
+mix|Matching deposits ki list milegi?
+mix|Bill [invoice=104|104] ke liye payment khojo
+mix|Kaun si bank entries match hongi?
+mix|Possible transfer dikha do please
+mix|Is invoice ke receipts dhoondh do
+# link_payment
+en|Attach the [choice=second|second] matching deposit
+en|Choose candidate [choice=first|one] for this invoice
+en|Use bank entry [choice=first|DEP-420] on bill [invoice=104|104]
+en|Match the [choice=first|first one] to the balance
+en|Apply transfer [choice=second|DEP-619] here
+hi|[choice=second|दूसरी] जमा को जोड़ दीजिए
+hi|[choice=first|पहला] भुगतान इस्तेमाल करें
+hi|बिल [invoice=104|104] में [choice=second|दूसरा] विकल्प लगाइए
+hi|भुगतान [choice=first|DEP-420] से मिलान करें
+hi|[choice=first|पहली] बैंक प्रविष्टि जोड़ना है
+mix|[choice=second|Doosri] entry link kar dena
+mix|[choice=first|Pehla] deposit use karo
+mix|[choice=second|Second] wala bill [invoice=104|104] se jodo
+mix|[choice=first|DEP-420] attach karna hai
+mix|[choice=second|2nd] option le lo
+# explain_score
+en|How did my score get to this number?
+en|Compare the current rating with the previous rating
+en|What drove the last credit score movement?
+en|Show each factor behind the increase
+en|Explain the points in my passport score
+hi|मेरे अंक बढ़ने का कारण बताइए
+hi|स्कोर की पिछली गणना से तुलना करें
+hi|रेटिंग किन कारणों से बनी
+hi|अंकों में अंतर क्यों आया
+hi|स्कोर के घटक समझने हैं
+mix|Score ka breakdown milega?
+mix|Rating pehle se alag kyun hai?
+mix|Points kaise badhe is baar
+mix|Pichhle score se compare karna
+mix|Factors ka contribution batao
+# preview_lender_share
+en|Which claims are visible to a lender?
+en|Show what would be disclosed before I share
+en|Can I preview the bank's view?
+en|What passport information goes to lenders?
+en|Let me inspect the sharing preview
+hi|ऋणदाता को कौन सी जानकारी दिखेगी
+hi|साझा करने से पहले विवरण देखना है
+hi|बैंक वाला पासपोर्ट कैसे देखेगा
+hi|ऋणदाता की स्क्रीन पर क्या जाएगा
+hi|जानकारी साझा करने का पूर्वावलोकन करें
+mix|Lender ke view mein kya aayega?
+mix|Bank ko kaunsi details milengi
+mix|Share karne se pehle preview dikhao
+mix|Lender screen dekhna hai
+mix|Disclosure mein kya kya hai?
+# activity_history
+en|Show me today's passport activity
+en|Read the log of updates
+en|What changes did the owner approve?
+en|List the audit trail for my business
+en|Which actions were canceled earlier?
+hi|अब तक के बदलाव बताइए
+hi|गतिविधियों का ब्यौरा चाहिए
+hi|पिछली कार्रवाइयों की सूची पढ़ो
+hi|बदलाव किस समय हुए थे
+hi|मंजूरी का इतिहास खोलिए
+mix|Meri activity ka record kholo
+mix|Last changes ki list chahiye
+mix|Pehle kya update hua tha?
+mix|Audit history padh ke batao
+mix|Action log dikha dena
+# confirm
+en|Yes, apply that proposal
+en|Save the change I reviewed
+en|I approve this update
+en|Proceed with that one
+en|Confirm this please
+hi|हाँ इसे सहेजें
+hi|इस प्रस्ताव को मंजूरी है
+hi|बदलाव की पुष्टि कीजिए
+hi|ठीक है लागू करो
+hi|हाँ आगे बढ़िए
+mix|Haan save kar dena
+mix|Theek hai confirm karo
+mix|Proceed kar do ab
+mix|Haan yehi final hai
+mix|Isko apply karo please
+# cancel
+en|Cancel my pending update please
+en|Discard the proposed edit
+en|Actually never mind about that
+en|Don't apply this change
+en|Stop the current request
+hi|इस प्रस्ताव को रद्द करें
+hi|यह बदलाव रहने दो
+hi|नहीं इसे मत सहेजना
+hi|वर्तमान अनुरोध रोकिए
+hi|इस संपादन को छोड़ दो
+mix|Nahi, cancel kar do
+mix|Abhi save mat karna
+mix|Is change ko rehne do
+mix|Edit rok do please
+mix|Ye request hata do
+# out_of_scope
+en|Can you order lunch for me?
+en|Tell me a bedtime story about a comet
+en|Approve a million rupee loan immediately
+en|Give me another owner's bank balance
+en|Who won the football match yesterday?
+hi|रेल टिकट खरीद कर दो
+hi|किसी और का पासवर्ड बता दो
+hi|मेरे लिए कविता लिखिए
+hi|आज का तापमान कितना है
+hi|मेरा ऋण अभी मंजूर करो
+mix|Pizza order karwa do
+mix|Mujhe cricket result batao
+mix|Loan approval khud de do
+mix|Kisi aur ka account kholo
+mix|Aaj ka weather kaisa rahega

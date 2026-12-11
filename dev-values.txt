@@ -1,0 +1,19 @@
+﻿# edit_field
+en|I would like to change the [field=phone|phone number] please
+en|My [field=email|email address] needs correcting urgently
+en|Can we edit the [field=address|postal address] later?
+en|Change the [field=owner name|owner name] when possible
+en|Please set my [field=phone|phone] to [value=0000000071|0000000071] today
+en|Change the [field=business name|business name] to [value=Mock Cotton Partners West|Mock Cotton Partners West]
+en|Actually use [value=demo.team@example.test|demo.team@example.test]
+en|The new [field=owner name|owner name] is [value=Test Person Gamma|Test Person Gamma]
+hi|[field=address|पता] ठीक करना है जल्द
+hi|मेरा [field=email|मेल] सुधारें
+hi|[field=business name|कंपनी का नाम] बदल दें न
+hi|[field=phone|फोन नंबर] [value=0000000072|0000000072] लिखो
+hi|[field=address|पता] बदलकर [value=डेमो गली सात|डेमो गली सात] दर्ज करें
+mix|[field=owner name|Owner name] change kar dena bhai
+mix|[field=phone|Mobile] update karna hai abhi
+mix|[field=email|Email] zara fix karoge
+mix|[field=business name|Shop name] ko [value=Mock Loom Club|Mock Loom Club] kar do
+mix|[field=email|Mail] ab [value=purple@example.test|purple@example.test] rakh do

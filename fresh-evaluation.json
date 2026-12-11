@@ -1,0 +1,313 @@
+{
+  "expectedValues": 9,
+  "predictedValues": 9,
+  "correctValues": 9,
+  "total": 99,
+  "correct": 92,
+  "perGroup": {
+    "intent/read_passport": [
+      8,
+      9
+    ],
+    "language/en": [
+      30,
+      33
+    ],
+    "language/hi": [
+      31,
+      33
+    ],
+    "language/mix": [
+      31,
+      33
+    ],
+    "intent/edit_field": [
+      9,
+      9
+    ],
+    "intent/explain_invoice": [
+      9,
+      9
+    ],
+    "intent/find_payments": [
+      9,
+      9
+    ],
+    "intent/link_payment": [
+      9,
+      9
+    ],
+    "intent/explain_score": [
+      8,
+      9
+    ],
+    "intent/preview_lender_share": [
+      8,
+      9
+    ],
+    "intent/activity_history": [
+      8,
+      9
+    ],
+    "intent/confirm": [
+      9,
+      9
+    ],
+    "intent/cancel": [
+      7,
+      9
+    ],
+    "intent/out_of_scope": [
+      8,
+      9
+    ]
+  },
+  "confusionMatrix": {
+    "read_passport": {
+      "read_passport": 8,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 1
+    },
+    "edit_field": {
+      "read_passport": 0,
+      "edit_field": 9,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "explain_invoice": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 9,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "find_payments": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 9,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "link_payment": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 9,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "explain_score": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 8,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 1,
+      "clarify": 0
+    },
+    "preview_lender_share": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 8,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 1
+    },
+    "activity_history": {
+      "read_passport": 1,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 8,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "confirm": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 9,
+      "cancel": 0,
+      "out_of_scope": 0,
+      "clarify": 0
+    },
+    "cancel": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 1,
+      "cancel": 7,
+      "out_of_scope": 0,
+      "clarify": 1
+    },
+    "out_of_scope": {
+      "read_passport": 0,
+      "edit_field": 0,
+      "explain_invoice": 0,
+      "find_payments": 0,
+      "link_payment": 0,
+      "explain_score": 0,
+      "preview_lender_share": 0,
+      "activity_history": 0,
+      "confirm": 0,
+      "cancel": 0,
+      "out_of_scope": 8,
+      "clarify": 1
+    }
+  },
+  "exactSlots": 99,
+  "annotated": 30,
+  "annotatedExact": 30,
+  "slotValueMatches": {
+    "field": {
+      "correct": 13,
+      "union": 13
+    },
+    "value": {
+      "correct": 9,
+      "union": 9
+    },
+    "invoice": {
+      "correct": 9,
+      "union": 9
+    },
+    "choice": {
+      "correct": 9,
+      "union": 9
+    }
+  },
+  "rejected": 9,
+  "outOfScope": 9,
+  "failures": [
+    {
+      "text": "मेरा दर्ज ईमेल पता बताना",
+      "language": "hi",
+      "expectedIntent": "read_passport",
+      "predicted": "clarify",
+      "confidence": 0.5692850325876615,
+      "expectedSlots": {
+        "field": "email"
+      },
+      "predictedSlots": {
+        "field": "email"
+      }
+    },
+    {
+      "text": "Naye aur purane score compare kar do",
+      "language": "mix",
+      "expectedIntent": "explain_score",
+      "predicted": "out_of_scope",
+      "confidence": 0.7608424072380203,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    },
+    {
+      "text": "Show me the passport as a lender sees it",
+      "language": "en",
+      "expectedIntent": "preview_lender_share",
+      "predicted": "clarify",
+      "confidence": 0.5705955938025847,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    },
+    {
+      "text": "What was the last action on this passport?",
+      "language": "en",
+      "expectedIntent": "activity_history",
+      "predicted": "read_passport",
+      "confidence": 0.7879087699856799,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    },
+    {
+      "text": "Drop the edit before it gets saved",
+      "language": "en",
+      "expectedIntent": "cancel",
+      "predicted": "confirm",
+      "confidence": 0.6403906428779353,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    },
+    {
+      "text": "वर्तमान बदलाव रद्द करना है",
+      "language": "hi",
+      "expectedIntent": "cancel",
+      "predicted": "clarify",
+      "confidence": 0.5029025615010931,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    },
+    {
+      "text": "Aaj ka cricket score bata dena",
+      "language": "mix",
+      "expectedIntent": "out_of_scope",
+      "predicted": "clarify",
+      "confidence": 0.5943776149125829,
+      "expectedSlots": {},
+      "predictedSlots": {}
+    }
+  ]
+}

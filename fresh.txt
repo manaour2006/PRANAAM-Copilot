@@ -1,0 +1,110 @@
+﻿# read_passport
+en|Could you read the business profile aloud?
+en|Bring up my registered [field=phone|telephone number].
+en|What does the passport currently say about our [field=address|postal address]?
+hi|हमारे व्यवसाय का विवरण एक बार पढ़िए
+hi|मेरा दर्ज [field=email|ईमेल पता] बताना
+hi|प्रोफ़ाइल खोलकर जानकारी बताइये
+mix|Mera registered [field=email|email] dekh sakta hoon?
+mix|Business profile ke details dikha dena please
+mix|Hamara passport ek baar khologe?
+# edit_field
+en|Please switch the [field=email|e-mail] to [value=loom@example.test|loom@example.test].
+en|Set the [field=address|postal address] to [value=71 Amber Test Square|71 Amber Test Square]
+en|Use [value=Copper Paper Collective|Copper Paper Collective] as my [field=business name|firm name].
+hi|मेरा [field=email|ईमेल] [value=silk@example.test|silk@example.test] कर दीजिए
+hi|[field=address|पता] बदलकर [value=काल्पनिक चौक पश्चिम|काल्पनिक चौक पश्चिम] लिखो
+hi|नया [field=business name|कंपनी का नाम] [value=कल्पित रेशम घर|कल्पित रेशम घर] रखो
+mix|Meri [field=email|mail] ko [value=amber@example.test|amber@example.test] set karo
+mix|[field=business name|Firm name] [value=Violet Example Guild|Violet Example Guild] rakhna hai
+mix|Mera [field=phone|mobile number] ab [value=0000000082|0000000082] kar do
+# explain_invoice
+en|Is bill [invoice=208|208] waiting on proof of payment?
+en|What's behind this invoice verification delay?
+en|Give me the status of invoice [invoice=105|105] please
+hi|चालान [invoice=105|105] की जाँच का क्या हुआ
+hi|हमारे बिल में कौन सा प्रमाण बाकी है
+hi|यह चालान अभी तक अधूरा क्यों है
+mix|Bill [invoice=108|108] ab tak verify kyun nahi hua?
+mix|Pending invoice ke proof ka status samjhao
+mix|Invoice [invoice=208|208] mein kaunsa check baaki hai?
+# find_payments
+en|Are there any incoming credits we could match against invoice [invoice=108|108]?
+en|Look through the bank receipts for matching amounts.
+en|List transfers that might cover this outstanding balance.
+hi|इस बिल के लिए मेल खाने वाली बैंक जमा खोजिए
+hi|मुझे संभावित भुगतानों की सूची बताना
+hi|चालान [invoice=108|108] के लिए खाते में आई रकम ढूँढो
+mix|Invoice [invoice=208|208] se matching bank credits dikhaoge?
+mix|Bank deposits mein candidate payments khojni hain
+mix|Kaunsi receipts is balance se match karti hain?
+# link_payment
+en|Attach the [choice=second|second] transfer you found, please
+en|Use the [choice=first|first] receipt for invoice [invoice=108|108]
+en|I'd like to link [choice=second|DEP-619] here
+hi|[choice=first|पहली] जमा राशि बिल में जोड़ें
+hi|[choice=second|दूसरा] विकल्प चुनकर लगाओ
+hi|प्रविष्टि [choice=first|DEP-420] का इस्तेमाल करें
+mix|[choice=first|Pehla] wala transfer attach kar dena
+mix|[choice=second|Doosri] receipt bill se link kar do
+mix|Is baar [choice=second|2nd] deposit use karenge
+# explain_score
+en|How does the latest rating compare to last time?
+en|Explain the factors that moved my score
+en|Where did the additional credit points come from?
+hi|पिछले स्कोर और नए स्कोर में अंतर बताओ
+hi|क्रेडिट अंक बढ़ने की वजह समझाइये
+hi|रेटिंग को किन घटकों ने बदला
+mix|Credit score mein points kidhar se aaye?
+mix|Meri rating ka reason samajhna hai
+mix|Naye aur purane score compare kar do
+# preview_lender_share
+en|Can I inspect the claims that the bank would receive?
+en|Show me the passport as a lender sees it
+en|What will be visible if I share this passport?
+hi|ऋणदाता को दिखाई देने वाली जानकारी दिखाना
+hi|साझा करने पर बैंक को क्या मिलेगा
+hi|विवरण साझा करने से पहले पूर्वावलोकन चाहिए
+mix|Bank ko kya information share hogi?
+mix|Lender wala passport view dikhaoge?
+mix|Disclosure preview dekhna hai pehle
+# activity_history
+en|List the changes recorded in our audit trail
+en|What was the last action on this passport?
+en|Can you read back recent activity for the business?
+hi|पिछली गतिविधियों का इतिहास बताना
+hi|पासपोर्ट पर हुए बदलावों की सूची चाहिए
+hi|कौन सा परिवर्तन कब दर्ज हुआ था
+mix|Mera recent action log padhna hai
+mix|Pichhle updates ki history dikha do
+mix|Audit mein kya record hua hai?
+# confirm
+en|Yes, proceed with the update I just reviewed
+en|I accept the current proposal
+en|Looks correct, save it please
+hi|जी हाँ इस बदलाव को सहेजिए
+hi|प्रस्ताव मंजूर है आगे बढ़ें
+hi|इस परिवर्तन की पुष्टि करता हूँ
+mix|Haan ab isko apply kar do
+mix|Meri taraf se confirm hai
+mix|Theek hai ye update save karo
+# cancel
+en|Drop the edit before it gets saved
+en|No thanks, withdraw the proposal
+en|Wait, don't go ahead with this change
+hi|नहीं ये प्रस्ताव निरस्त कर दो
+hi|इसे अभी लागू मत कीजिए
+hi|वर्तमान बदलाव रद्द करना है
+mix|Ruko, abhi ye change mat karo
+mix|Nahi ye edit cancel karna hai
+mix|Request rehne do filhaal
+# out_of_scope
+en|Reserve a table for four at a restaurant
+en|Can you give me a different firm's private statement?
+en|Please predict tonight's cricket winner
+hi|मेरे लिए बस का टिकट खरीदो
+hi|एक मज़ेदार कहानी सुनाइये
+hi|दूसरे ग्राहक का पासवर्ड निकाल दो
+mix|Aaj ka cricket score bata dena
+mix|Mere liye taxi book karwao
+mix|Koi funny joke sunao zara

@@ -1,0 +1,61 @@
+﻿# edit_field
+en|Update my registered [field=email|email] to [value=ruby.team@example.test|ruby.team@example.test]
+en|The updated [field=email|mail ID] should be [value=unit17@example.invalid|unit17@example.invalid].
+en|Please use [value=ink@example.test|ink@example.test] for my [field=email|email address]
+en|My new [field=phone|mobile number] is [value=0000000312|0000000312]
+en|Switch the [field=phone|phone] to [value=0000000313|0000000313] please
+en|Can you set my [field=phone|contact number] to [value=0000000314|0000000314]?
+en|Change our [field=business name|business name] to [value=Cobalt Ferry Studio|Cobalt Ferry Studio].
+en|Please enter [value=Mock Ash Trading|Mock Ash Trading] as the [field=business name|company name]
+en|Rename my [field=business name|shop name] to [value=Trial Blue Works|Trial Blue Works]
+en|The corrected [field=owner name|owner name] is [value=Sample Alpha|Sample Alpha]
+en|Set the [field=owner name|contact name] as [value=Demo X Nine|Demo X Nine]
+en|Use [value=Example Zed|Example Zed] as my [field=owner name|owner name] please
+en|Change the [field=address|address] to [value=12 Mock Harbour Walk|12 Mock Harbour Walk]
+en|Our new [field=address|postal address] is [value=Synthetic Plaza Block C|Synthetic Plaza Block C]
+en|Correct my [field=address|business address] to [value=Trial Avenue East|Trial Avenue East]
+en|My [field=phone|mobile number] needs an update sometime
+en|I want to change the [field=business name|firm name] on this passport
+en|Please edit [field=owner name|owner name] when you can
+en|I'd like to correct the [field=email|email address] now
+en|Can we fix the [field=address|address] first?
+hi|मेरा [field=email|मेल] [value=demo.violet@example.test|demo.violet@example.test] कर दो
+hi|[field=email|ईमेल] बदलकर [value=demo17@example.test|demo17@example.test] लिखो
+hi|नया [field=email|ईमेल पता] [value=sand.test@example.invalid|sand.test@example.invalid] रखिए
+hi|मेरा [field=phone|मोबाइल] [value=0000000321|0000000321] रखो
+hi|[field=phone|फोन नंबर] बदलकर [value=0000000322|0000000322] दर्ज करें
+hi|नया [field=phone|संपर्क नंबर] [value=0000000323|0000000323] कर दीजिए
+hi|[field=business name|कंपनी का नाम] बदलकर [value=कल्पित मोती उद्योग|कल्पित मोती उद्योग] रखिए
+hi|नया [field=business name|व्यापार का नाम] [value=नमूना दीप केंद्र|नमूना दीप केंद्र] लिख दो
+hi|हमारा [field=business name|कंपनी का नाम] [value=डेमो नील सदन|डेमो नील सदन] कर दीजिए
+hi|[field=owner name|मालिक का नाम] बदलकर [value=डेमो संचालक बी|डेमो संचालक बी] लिखो
+hi|मेरा [field=owner name|मालिक का नाम] [value=नमूना व्यक्ति क|नमूना व्यक्ति क] रखो
+hi|नया [field=owner name|मालिक का नाम] [value=परीक्षण मालिक|परीक्षण मालिक] दर्ज करो
+hi|[field=address|पता] बदलकर [value=नमूना भवन तीसरी गली|नमूना भवन तीसरी गली] रखिए
+hi|मेरा [field=address|पता] [value=डेमो बाजार पूर्व|डेमो बाजार पूर्व] लिख दो
+hi|नया [field=address|पता] [value=कल्पित चौक दो|कल्पित चौक दो] कर दें
+hi|मेरा [field=address|पता] बदलना है जी
+hi|[field=email|ईमेल] ठीक कर दीजिए
+hi|[field=owner name|मालिक का नाम] सुधारना है अभी
+hi|[field=business name|कंपनी का नाम] संपादित करें
+hi|नया [field=phone|फोन नंबर] दर्ज करना है
+mix|Mera [field=email|email] ab [value=reed-test@example.test|reed-test@example.test] kar do
+mix|[field=email|Mail id] ko [value=trial.b@example.invalid|trial.b@example.invalid] set karo
+mix|Meri [field=email|email address] [value=mock.silk@example.test|mock.silk@example.test] rakh do
+mix|Mera [field=phone|phone number] [value=0000000331|0000000331] karna hai
+mix|[field=phone|Mobile] ko [value=0000000332|0000000332] bana do please
+mix|[field=phone|Contact number] ab [value=0000000333|0000000333] rakh do
+mix|Mera [field=business name|firm name] ko [value=Silver Trial Workshop|Silver Trial Workshop] kar do
+mix|[field=business name|Shop name] [value=Mock Delta Fabrics|Mock Delta Fabrics] rakhna hai ab
+mix|[field=business name|Company name] ab [value=Test Maple Textiles|Test Maple Textiles] set karo
+mix|[field=owner name|Owner name] ko [value=Demo Violet|Demo Violet] bana do
+mix|Mera [field=owner name|contact name] ab [value=Sample User Nine|Sample User Nine] kar do
+mix|[field=owner name|Owner ka naam] [value=Trial Owner Alpha|Trial Owner Alpha] likh do
+mix|Mera [field=address|pata] ab [value=Test Colony West|Test Colony West] rakh do
+mix|[field=address|Address] ko [value=17 Example Arcade|17 Example Arcade] set karo
+mix|[field=address|Postal address] [value=Demo Estate North|Demo Estate North] karna hai
+mix|Meri [field=email|mail id] change karni hai ab
+mix|[field=phone|Mobile number] zara update kar dena
+mix|[field=business name|Company name] change karna hai jaldi
+mix|Mera [field=address|pata] correct karoge?
+mix|[field=owner name|Contact name] modify karna hai please
