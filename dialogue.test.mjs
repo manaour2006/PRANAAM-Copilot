@@ -40,3 +40,76 @@ test("open-ended values and requests without a supplied value",()=>{
  const prompt=ask("I would like to change the phone number please");
  assert.equal(prompt.action,undefined);assert.equal(r.pending,null);
 });
+
+test("spoken name assignments preserve the supplied name through confirmation",()=>{
+ for(const [message,field,value] of [
+   ["Change my business name to Rajat Farms.","business name","Rajat Farms"],
+   ["The owner name is Rajat Brothela","owner name","Rajat Brothela"]
+ ]){
+   const {a,r}=setup();
+   const preview=a.handle("/message",{message,channel:"voice"});
+   assert.equal(r.pending.after,value);
+   assert.notEqual(r.profile[field],value);
+   a.handle("/confirm",{token:preview.action.token});
+   assert.equal(r.profile[field],value);
+ }
+});
+
+test("owner-name questions return only the stored owner's name",()=>{
+ const {r,ask}=setup();
+ assert.equal(ask("What is the name of the owner?").text,"No owner name is on file.");
+ r.profile["owner name"]="Rajat Rautela";
+ for(const question of ["What is the name of the owner?","What's the owner's name?","Who owns this business?"]){
+   const answer=ask(question);
+   assert.equal(answer.text,"Rajat Rautela");
+   assert.deepEqual(answer.rows,[]);
+ }
+ assert.equal(ask("Show my passport").rows.length,5);
+});
+
+test("invoice explanation states the discrepancy and reflects confirmed payments",()=>{
+ const {r,ask}=setup();
+ const question="Explain me the discipline happened in the invoice 104.";
+ const answer=ask(question);
+ assert.match(answer.text,/₹2,00,000.*₹1,20,000.*₹80,000 without a linked payment record/);
+ r.invoices["104"].matched=200000;r.invoices["104"].linked="DEP-420";
+ const resolved=ask(question);
+ assert.match(resolved.text,/DEP-420 is linked.*outstanding balance is ₹0/);
+ assert.deepEqual(resolved.suggestions,[]);
+});
+
+test("profile lookups, disclosure and sharing status answer the requested scope",()=>{
+ const {r,ask}=setup();
+ assert.equal(ask("Can you tell me the name of my company?").text,"Sunrise Textiles");
+ assert.equal(ask("What is my email address?").text,"No email is on file.");
+ assert.deepEqual(ask("What is my business name and email?").rows.map(([k])=>k),["business name","email"]);
+ assert.match(ask("Who can see my passport?").text,/private/);
+ r.shared=true;
+ assert.match(ask("Has my passport been shared?").text,/shared with the demo lender/);
+ assert.ok(ask("What will the lender see?").rows.length);
+});
+test("score, balance, payment and activity answers use the relevant evidence",()=>{
+ const {r,a,ask}=setup();
+ assert.equal(ask("What is my score?").text,"78");
+ assert.match(ask("Why did my score drop?").text,/73 to 78.*stability moved from 15 to 18.*coverage moved from 8 to 10/);
+ assert.match(ask("How much do I owe on invoice 104?").text,/₹80,000/);
+ assert.match(ask("How much do I owe on invoice 205?").text,/unavailable/);
+ ask("find matching payments");
+ assert.equal(ask("Link payment DEP-999.").action,undefined);
+ const preview=ask("Link payment DEP-619.");
+ assert.equal(r.pending.after,"DEP-619");
+ assert.match(ask("What was my last change?").text,/no saved changes/);
+ a.handle("/confirm",{token:preview.action.token});
+ assert.match(ask("What was my last change?").text,/104.*DEP-619/);
+});
+
+test("explicit addresses and invoice follow-ups retain the requested value and topic",()=>{
+ const {ask,r}=setup();
+ ask("Change my address to 17 Cedar Grove.");
+ assert.equal(r.pending.after,"17 Cedar Grove");
+ ask("Explain invoice 104");
+ assert.match(ask("Explain the discrepancy").text,/Invoice 104.*₹80,000/);
+ assert.equal(ask("What about shipment?").text,"SHIP-104");
+ assert.equal(ask("Give me the tax reference for invoice 104").text,"TAX-104");
+ assert.equal(ask("What is the total for invoice 104?").text,"Invoice 104 totals ₹2,00,000.");
+});

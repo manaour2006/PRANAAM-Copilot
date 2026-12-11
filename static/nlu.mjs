@@ -1,4 +1,4 @@
-function lexiconMatch(tokens, lexicon) {
+export function lexiconMatch(tokens, lexicon) {
   let best = null;
   for (const [label, terms] of Object.entries(lexicon)) {
     for (const term of terms.split("|")) {

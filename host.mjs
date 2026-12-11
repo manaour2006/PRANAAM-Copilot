@@ -35,7 +35,7 @@ export function createServer(dbPath){
   }
   db.exec("BEGIN IMMEDIATE");
   try{
-   let id=/\bcb_demo=([\da-f-]{36})\b/.exec(req.headers.cookie||"")?.[1];
+   let id=/(?:^|;\s*)cb_demo=([\da-f-]{36})(?:;|$)/.exec(req.headers.cookie||"")?.[1];
    const existing=id && db.prepare("SELECT record FROM sessions WHERE id=?").get(id);
    if(!existing){id=randomUUID();res.setHeader("Set-Cookie","cb_demo="+id+"; HttpOnly; SameSite=Strict; Path=/");}
    const r=existing?JSON.parse(existing.record):seed("demo-"+randomUUID(),"business-"+randomUUID());

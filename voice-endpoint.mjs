@@ -18,7 +18,7 @@ export function voiceEndpoint(db) {
       });
     }
     return new Promise(resolve=>{
-      const timer=setTimeout(()=>{stop();resolve({success:false,error:"Transcription timed out.",status:504});},120000);
+      const timer=setTimeout(()=>{stop();pending?.({success:false,error:"Transcription timed out.",status:504});},120000);
       pending=result=>{clearTimeout(timer);pending=null;resolve(result);};
       child.stdin.write(JSON.stringify({audio:bytes.toString("base64"),language})+"\n");
     });
@@ -26,7 +26,7 @@ export function voiceEndpoint(db) {
   async function handle(req,res,send){
     const fail=(code,error)=>send(code,{success:false,error});
     if(req.method!=="POST")return fail(405,"POST required.");
-    const id=/\bcb_demo=([\da-f-]{36})\b/.exec(req.headers.cookie||"")?.[1];
+    const id=/(?:^|;\s*)cb_demo=([\da-f-]{36})(?:;|$)/.exec(req.headers.cookie||"")?.[1];
     if(!id || !db.prepare("SELECT 1 FROM sessions WHERE id=?").get(id))return fail(401,"Open your passport session first.");
     if(req.headers.origin && req.headers.origin!==`http://${req.headers.host}` && req.headers.origin!==`https://${req.headers.host}`)return fail(403,"Origin denied.");
     if(req.headers["content-type"]!=="audio/wav")return fail(415,"PCM WAV required.");
@@ -41,7 +41,11 @@ export function voiceEndpoint(db) {
     const limit=96000*2*90+4096;
     if(Number(req.headers["content-length"])>limit)return fail(413,"Recording too large.");
     busy=true;
-    const deadline=setTimeout(()=>req.destroy(),30000);
+    const deadline=setTimeout(()=>{
+      res.setHeader("Connection","close");
+      res.once("finish",()=>req.destroy());
+      fail(408,"Audio upload timed out.");
+    },30000);
     try{
       let size=0;const chunks=[];
       for await(const chunk of req){size+=chunk.length;if(size>limit)return fail(413,"Recording too large.");chunks.push(chunk);}
@@ -59,7 +63,7 @@ export function voiceEndpoint(db) {
         const result=await infer(bytes,language);
         if(!res.destroyed)send(result.success?200:result.status||503,result);
       }finally{res.off("close",cancelInference);}
-    }catch{if(!res.destroyed)fail(400,"Audio transfer interrupted.");}
+    }catch{if(!res.destroyed && !res.headersSent)fail(400,"Audio transfer interrupted.");}
     finally{clearTimeout(deadline);busy=false;}
   }
   return {handle,close:stop};
